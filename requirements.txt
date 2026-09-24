@@ -1,0 +1,10 @@
+numpy
+torch
+scipy
+scikit-learn
+pandas
+matplotlib
+tqdm
+
+# Optional: experiment tracking, only used with --use_wandb
+wandb

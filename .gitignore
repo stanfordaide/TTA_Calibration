@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Generated outputs
+ablation_outputs/
+final_results/
+ich_calibration_outputs/
+plots/
+result_tables/
+logs/
+augmented_images/
+
+# Data and model artifacts
+*.npz
+*.npy
+*.pth
+*.pdf
+
+# Internal data references
+missing_*.json
+
+# Cluster-specific job scripts. The two scripts that reproduce the paper
+# (run_paper_results.sh, run_ablation_dual.sh) are tracked explicitly below.
+*.sbatch
+*.sh
+!run_paper_results.sh
+!run_ablation_dual.sh
+
+# IDE and tool configs
+.claude/
+.vscode/
+.idea/
+*.swp
+
+# Experiment tracking
+wandb/

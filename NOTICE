@@ -1,0 +1,82 @@
+NOTICE
+======
+
+This repository is released under the MIT License (see LICENSE). Parts of
+train_tta_weights.py are derived from the reference implementations of the methods
+this work builds on and extends. Those parts remain under their original authors'
+copyright, and are listed below.
+
+
+-------------------------------------------------------------------------------
+1. M/V-ATTA  —  https://github.com/pedrormconde/MV-ATTA
+-------------------------------------------------------------------------------
+
+Pedro Conde, Tiago Barros, Rui L. Lopes, Cristiano Premebida, Urbano J. Nunes.
+"Approaching Test Time Augmentation in the Context of Uncertainty Calibration for
+Deep Neural Networks." arXiv:2304.05104.
+
+The following are extended from that repository, adapted from logits to probability
+outputs for the black-box setting described in our paper:
+
+  - class V_ATTA            the per-type weighting and argmax-preserving omega blend
+  - class Calibration       training and evaluation loop, including _train_epoch,
+                            _test_epoch, _save_checkpoint and _resume_checkpoint
+  - class nll_loss
+  - to_format, to_format_dict, shuffle_dataset
+  - ece, brier_score, neg_ll
+
+-------------------------------------------------------------------------------
+2. Greedy Policy Search  —  https://github.com/alexlyzhov/gps-augment-uai-reupload
+-------------------------------------------------------------------------------
+
+Alexander Lyzhov, Yuliya Molchanova, Arsenii Ashukha, Dmitry Molchanov,
+Dmitry Vetrov. "Greedy Policy Search: A Simple Baseline for Learnable Test-Time
+Augmentation." UAI 2020.
+
+select_greedily_on_ens and apply_gps_policy are derived from that repository,
+adapted to operate on probabilities rather than logits. The original is distributed
+under the BSD 2-Clause License, reproduced in full below:
+
+  BSD 2-Clause License
+
+  Copyright (c) 2020 Samsung AI Center Moscow, Dmitry Molchanov, Alexander Lyzhov,
+  Yuliya Molchanova, Arsenii Ashukha, Dmitry Vetrov
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+
+  1. Redistributions of source code must retain the above copyright notice, this
+     list of conditions and the following disclaimer.
+
+  2. Redistributions in binary form must reproduce the above copyright notice,
+     this list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+  DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+  FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+  CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+-------------------------------------------------------------------------------
+3. AugTTA  —  https://github.com/divyashan/test-time-augmentation
+-------------------------------------------------------------------------------
+
+Divya Shanmugam, Davis Blalock, Guha Balakrishnan, John Guttag. "Better Aggregation
+in Test-Time Augmentation." ICCV 2021.
+
+Our AugTTA baseline implements the method described in that paper. It was written
+independently and shares no code with that repository.
+
+-------------------------------------------------------------------------------
+4. Augmentation library  —  https://github.com/stanfordaide/noise-sim
+-------------------------------------------------------------------------------
+
+The 3D CT perturbations used to produce the predictions in data/ were generated with Stanford AIDE's CT artifact simulation tools, which implement the physics-based motion, noise and low-dose simulations on top of the ASTRA Toolbox.
